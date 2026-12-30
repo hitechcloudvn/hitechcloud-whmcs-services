@@ -1,11 +1,18 @@
-# HiTechCloud Dịch vụ HiTechCloud khác (quản lý chung) cho WHMCS
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud Dịch vụ khác cho WHMCS: Dịch vụ khác của HiTechCloud thành sản phẩm WHMCS: đặt đơn, gia hạn, khách tự quản lý"></p>
 
-[English](README.md)
+# HiTechCloud Dịch vụ khác cho WHMCS
 
-Module cấp phát WHMCS `hitechcloud_services`: bán lại dịch vụ **Dịch vụ HiTechCloud khác (quản lý chung)** của HiTechCloud qua User API
-công khai của my.hitechcloud.vn. Cần addon lõi
-[hitechcloud-whmcs-core](https://github.com/hitechcloudvn/hitechcloud-whmcs-core) (giữ thông tin đăng nhập, HTTP client dùng SDK
-PHP chính thức, nhập sản phẩm và đồng bộ hằng ngày).
+[English](README.md) · **Tiếng Việt**
+
+Module cấp phát WHMCS `hitechcloud_services` dành cho đại lý HiTechCloud. Module bán mọi sản phẩm HiTechCloud đặt được mà chưa có module riêng, và gọi User API công khai của [my.hitechcloud.vn](https://my.hitechcloud.vn) để đặt, gia hạn, tạm ngưng và huỷ từng dịch vụ. Cần addon lõi [hitechcloud-whmcs-core](https://github.com/hitechcloudvn/hitechcloud-whmcs-core) để giữ thông tin đăng nhập, nhập sản phẩm và đồng bộ hằng ngày.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-whmcs-services-vi.pptx), [PDF](docs/presentation/hitechcloud-whmcs-services-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Module WHMCS làm được gì: Đặt đơn khi khách trả tiền; Mọi sản phẩm đặt được; Bản ghi dịch vụ; Gia hạn và nâng cấp; Tạm ngưng rõ ràng; Tab quản trị"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Khách trả tiền → Module đặt đơn → Trả hoá đơn → Dịch vụ đã mở"></p>
 
 ## Ánh xạ hàm
 
@@ -21,10 +28,6 @@ PHP chính thức, nhập sản phẩm và đồng bộ hằng ngày).
 | Trang khách | Thông tin dịch vụ từ API (không hiển thị bí mật) và các thao tác bên dưới |
 | Quản trị | Tab dịch vụ: mã upstream (gõ mã để liên kết dịch vụ upstream có sẵn), trạng thái, ngày hết hạn, đơn / hoá đơn, ghi chú. Nút: "Sync from HiTechCloud" và mọi thao tác bên dưới không cần nhập liệu (thao tác cần nhập liệu nằm ở trang khách) |
 
-
-
-
-
 ## Thao tác dịch vụ
 
 Thao tác chỉ hiện khi `GET /service/{id}/methods` của dịch vụ đó có route tương ứng, nên khách
@@ -32,7 +35,7 @@ không thấy nút mà dịch vụ upstream không làm được.
 
 | Khoá | Thao tác | Ai dùng | Route upstream |
 |---|---|---|---|
-| — | Chưa có API vận hành riêng: trang dịch vụ chỉ hiển thị bản ghi dịch vụ upstream. | | |
+| Không có | Chưa có API vận hành riêng: trang dịch vụ chỉ hiển thị bản ghi dịch vụ upstream. | | |
 
 ## Cài đặt
 
@@ -70,3 +73,7 @@ install --working-dir=core`, rồi chạy `core/modules/addons/hitechcloud/vendo
 ## Giấy phép
 
 MIT, xem [LICENSE](LICENSE).
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
